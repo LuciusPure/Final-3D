@@ -8,7 +8,8 @@ public class NPC : MonoBehaviour
     [SerializeField] private Animator _animator;
     [SerializeField] private NavMeshAgent _navAgent;
     [SerializeField] private GameObject _explosionVFX;
-
+    [SerializeField] private AudioClip _explositionClip;
+     
     private Transform _playerTransform;
     private bool _wasCaptured;
 
@@ -22,6 +23,9 @@ public class NPC : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Update()
     {
+        if (_wasCaptured) {
+            return;
+        }
         if (_playerTransform != null && Vector3.Distance(transform.position, _playerTransform.position) <= _interactDistance)
         {
             // Use the GetPositionAwayFromPlayer() method to set this object's
@@ -55,8 +59,10 @@ public class NPC : MonoBehaviour
     {
         _wasCaptured = true;
         _navAgent.enabled = false;
-        enabled = false;
-        _animator.SetBool("trapped", true);
+        if (_animator != null)
+        {
+            _animator.SetBool("trapped", true);
+        }
     }
 
     // ------------------------------------------------------------------------
@@ -66,12 +72,16 @@ public class NPC : MonoBehaviour
     //      it should explode.
     private void OnCollisionEnter(Collision collision)
     {
-        if (!_wasCaptured) {
+        if (!_wasCaptured|| transform.parent != null) {
             return;
         }
 
         if (_explosionVFX != null) {
             Instantiate(_explosionVFX, transform.position, Quaternion.identity);
+        }
+
+        if (_explositionClip != null) {
+            AudioSource.PlayClipAtPoint(_explositionClip, transform.position,1.0f);
         }
         Destroy(gameObject);
     }

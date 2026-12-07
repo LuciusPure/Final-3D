@@ -51,7 +51,7 @@ public class Katamari : MonoBehaviour
 
         collectable.Collect(_sphereTransform);
 
-        NPC npc = otherCollider.GetComponent<NPC>();
+        NPC npc = otherCollider.GetComponentInParent<NPC>();
         if (npc != null) {
             npc.PickUp();
         }
@@ -76,6 +76,9 @@ public class Katamari : MonoBehaviour
             // Finally, remove the entry from the _katamariCollection.
             return;
         }
+
+        _katamariCollection.RemoveAll(Collectable => Collectable == null);
+
         if (_katamariCollection.Count == 0) {
 
             return;
@@ -117,16 +120,12 @@ public class Katamari : MonoBehaviour
                 transform.parent.forward * (_sphereTransform.lossyScale.x/2.0f + 1.0f);
 
         // move all of the katamari objects to the new katamari center
-        foreach(Collectable collectable in _katamariCollection)
-        {
-            if(collectable != null)
-            {
-                collectable.transform.position = _sphereTransform.position;   
+        for (int i = _katamariCollection.Count - 1; i >= 0; i--) {
+            if (_katamariCollection[i] == null) {
+                _katamariCollection.RemoveAt(i);
+                continue;
             }
-            else
-            {
-                Debug.LogError("null item in katamari collectables list");
-            }
+            _katamariCollection[i].transform.position = _sphereTransform.position;
         }
     }
     

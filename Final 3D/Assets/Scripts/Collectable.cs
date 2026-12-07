@@ -59,7 +59,7 @@ public class Collectable : MonoBehaviour
         // Enable all of this object's colliders.
         foreach (Collider collider in _colliders)
         {
-            collider.enabled = false;
+            collider.enabled = true;
         }
 
         // This line sets the rigidbody to kinematic so it'll start using physics again.

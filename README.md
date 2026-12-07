@@ -28,13 +28,16 @@ I didn't see npc in the game, and also there is few space for player to collect 
 
 ### Milestone 2
 
+Geckos came out of the katamari and dropped straight through the terrain, so the explosion vfx and sound never played. I reproduced it by collect some gecko and trying to hit a building, then watched it fall without sound and explode. My first assumption is that the collider of gecko might be set to trigger, while it is not. Than I found that'collider.enabled = false;' inside the loop which supposed to re-enable the colliders, but i forgot to change it, and after it is solid, vfx and explosion sound spawned the particle system and play sound before Destroy gameobject.
+
 #### Report 1
 
-TODO.
+there is less objects with rare level..... I collect so much objects and finally it shows I got 0 rare....
+although the score is high after me being like a tryhard but why couldn't you just make more objects being rare level.
 
 #### Report 2
 
-TODO.
+the gecko moves to slow which I think they were old, please try to turn the speed nad angular speed and acceleration in the NavMeshAgent higher, it will be much more interesting if you make them harder to catch.
 
 ## Open-Source Assets
 
